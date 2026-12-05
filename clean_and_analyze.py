@@ -29,12 +29,10 @@ df['business_travel'] = df['business_travel'].replace({
 })
 print("STEP 4: Text columns cleaned (casing/whitespace standardized)\n")
 
-# age should realistically be between 18 and 65
 invalid_age_count = ((df['age'] < 18) | (df['age'] > 65)).sum()
 df.loc[(df['age'] < 18) | (df['age'] > 65), 'age'] = pd.NA
 print(f"STEP 5a: Found and nulled {invalid_age_count} invalid age values (outside 18-65)")
 
-# monthly_income cannot be negative
 invalid_income_count = (df['monthly_income'] < 0).sum()
 df.loc[df['monthly_income'] < 0, 'monthly_income'] = pd.NA
 print(f"STEP 5b: Found and nulled {invalid_income_count} invalid (negative) income values\n")
