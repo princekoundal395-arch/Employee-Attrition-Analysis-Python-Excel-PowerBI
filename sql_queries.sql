@@ -21,8 +21,6 @@ SELECT
 FROM employees
 GROUP BY over_time;
 
-
-/* Q4: Attrition Rate by Job Satisfaction Level */
 SELECT
     job_satisfaction,
     COUNT(*) AS total_employees,
@@ -31,8 +29,6 @@ FROM employees
 GROUP BY job_satisfaction
 ORDER BY job_satisfaction;
 
-
-/* Q5: Average Monthly Income - Stayed vs Left */
 SELECT
     attrition,
     ROUND(AVG(monthly_income), 0) AS avg_monthly_income,
